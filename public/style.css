@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin: 30px 0;
+    font-size: 2.5em;
+}
+
+table {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+thead tr td {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody td {
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+tbody tr td:first-child {
+    font-weight: bold;
+    color: #667eea;
+}
+
+tbody tr td:nth-child(4),
+tbody tr td:nth-child(5) {
+    color: #27ae60;
+    font-weight: 600;
+}
+
+tbody tr td:nth-child(6) {
+    font-weight: 500;
+}
+
+tbody tr td:nth-child(7) {
+    color: #f39c12;
+    font-weight: 600;
+}
+
+tbody tr:has(td:nth-child(6):contains('Product out of stock')) {
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+    
+    thead tr td,
+    tbody td {
+        padding: 8px 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+}
+.header-container{
+    display: flex;
+    justify-content: center;
+}
+.logo{
+    align-items: center;
+}
+form label {
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+form input {
+    margin-top: 6px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border 0.2s ease;
+}
+
+form input:focus {
+    border-color: #7a5cf5;
+}
+
+button, .submit-btn {
+    padding: 10px 20px;
+    background-color: #7a5cf5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s ease;
+}
+
+button:hover, .submit-btn:hover {
+    background-color: #5b44c7;
+}
+form {
+    width: 40%;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#add{
+    text-align: right;
+    margin-right: 6%;
+    margin-bottom: 3%;
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Mouse",
+    "category": "Electronics",
+    "original_price": 2500,
+    "discounted_price": 1999,
+    "available": true,
+    "rating": 4.5,
+    "stock": 34
+  },
+  {
+    "id": 2,
+    "title": "Gaming Keyboard RGB",
+    "category": "Electronics",
+    "original_price": 7500,
+    "discounted_price": 5999,
+    "available": true,
+    "rating": 4.7,
+    "stock": 18
+  },
+  {
+    "id": 3,
+    "title": "Bluetooth Earbuds",
+    "category": "Electronics",
+    "original_price": 3500,
+    "discounted_price": 2999,
+    "available": true,
+    "rating": 4.3,
+    "stock": 52
+  },
+  {
+    "id": 4,
+    "title": "Laptop Cooling Pad",
+    "category": "Accessories",
+    "original_price": 2200,
+    "discounted_price": 1899,
+    "available": true,
+    "rating": 4.2,
+    "stock": 12
+  },
+  {
+    "id": 5,
+    "title": "Office Chair",
+    "category": "Furniture",
+    "original_price": 18500,
+    "discounted_price": 14999,
+    "available": false,
+    "rating": 4.1,
+    "stock": 0
+  },
+  {
+    "id": 6,
+    "title": "LED Desk Lamp",
+    "category": "Home",
+    "original_price": 3000,
+    "discounted_price": 2499,
+    "available": true,
+    "rating": 4.4,
+    "stock": 29
+  },
+  {
+    "id": 7,
+    "title": "Portable Power Bank 20000mAh",
+    "category": "Electronics",
+    "original_price": 4500,
+    "discounted_price": 3999,
+    "available": true,
+    "rating": 4.5,
+    "stock": 40
+  },
+  {
+    "id": 8,
+    "title": "Smart Watch Series 6",
+    "category": "Electronics",
+    "original_price": 15000,
+    "discounted_price": 12999,
+    "available": true,
+    "rating": 4.6,
+    "stock": 20
+  },
+  {
+    "id": 9,
+    "title": "USB-C Fast Charger 30W",
+    "category": "Accessories",
+    "original_price": 1800,
+    "discounted_price": 1500,
+    "available": true,
+    "rating": 4.4,
+    "stock": 58
+  },
+  {
+    "id": 10,
+    "title": "Wireless Bluetooth Speaker",
+    "category": "Electronics",
+    "original_price": 3200,
+    "discounted_price": 2799,
+    "available": true,
+    "rating": 4.3,
+    "stock": 25
+  },
+  {
+    "id": 11,
+    "title": "Notebook Set (5 Pack)",
+    "category": "Stationery",
+    "original_price": 800,
+    "discounted_price": 650,
+    "available": true,
+    "rating": 4.5,
+    "stock": 150
+  },
+  {
+    "id": 12,
+    "title": "Gel Pen Pack (10 pcs)",
+    "category": "Stationery",
+    "original_price": 500,
+    "discounted_price": 420,
+    "available": true,
+    "rating": 4.2,
+    "stock": 200
+  },
+  {
+    "id": 13,
+    "title": "Water Bottle Stainless Steel",
+    "category": "Home",
+    "original_price": 2000,
+    "discounted_price": 1699,
+    "available": true,
+    "rating": 4.6,
+    "stock": 60
+  },
+  {
+    "id": 14,
+    "title": "Fitness Dumbbells 5kg Pair",
+    "category": "Sports",
+    "original_price": 5000,
+    "discounted_price": 4299,
+    "available": true,
+    "rating": 4.4,
+    "stock": 15
+  },
+  {
+    "id": 15,
+    "title": "Yoga Mat Non-Slip",
+    "category": "Sports",
+    "original_price": 3500,
+    "discounted_price": 2999,
+    "available": true,
+    "rating": 4.5,
+    "stock": 28
+  },
+  {
+    "id": 16,
+    "title": "Microfiber Towel Set",
+    "category": "Home",
+    "original_price": 1800,
+    "discounted_price": 1400,
+    "available": true,
+    "rating": 4.3,
+    "stock": 45
+  },
+  {
+    "id": 17,
+    "title": "Wireless Charging Pad",
+    "category": "Electronics",
+    "original_price": 2500,
+    "discounted_price": 2100,
+    "available": true,
+    "rating": 4.2,
+    "stock": 38
+  },
+  {
+    "id": 18,
+    "title": "Portable Mini Fan",
+    "category": "Home",
+    "original_price": 1500,
+    "discounted_price": 1200,
+    "available": true,
+    "rating": 4.1,
+    "stock": 75
+  },
+  {
+    "id": 19,
+    "title": "Laptop Backpack",
+    "category": "Accessories",
+    "original_price": 4500,
+    "discounted_price": 3899,
+    "available": true,
+    "rating": 4.7,
+    "stock": 22
+  },
+  {
+    "id": 20,
+    "title": "External Hard Drive 1TB",
+    "category": "Electronics",
+    "original_price": 9500,
+    "discounted_price": 8499,
+    "available": true,
+    "rating": 4.8,
+    "stock": 14
+  }
+]

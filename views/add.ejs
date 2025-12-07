@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <%- include('header.ejs') %>
+    <form method="post" action="/add">
+        <label>Title:<input type="text" name="title" ></label>
+        <label>Category:<input type="text" name="category"></label>
+        <label>Original Price:<input type="number" name="original_price" ></label>
+        <label>Discounted Price:<input type="number" name="discounted_price" ></label>
+        <label>Available:<input type="text" name="available"></label>
+        <label>Rating:<input type="text" name="rating" ></label>
+        <label>Stock:<input type="number" name="stock"></label>
+        <button type="submit" >Add new Record </button>
+    </form>
+</body>
+</html>
+<%- include('footer.ejs') %>

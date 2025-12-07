@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <%- include('header.ejs') %>
+    <% if (typeof message !== "undefined" && message) { %>
+        <script>
+            alert("<%=message%>");
+        </script>
+    <% } %> 
+    <br><br>
+    <h3  id="add"><a href="/add">Add new Product</a></h3>
+    <table>
+        <thead>
+            <tr>
+                <td>ID</td>
+                <td>Title</td>
+                <td>Category</td>
+                <td>Original_price</td>
+                <td>Discounted_price</td>
+                <td>Available</td>
+                <td>Rating</td>
+                <td>Stock </td>
+                <td>Action </td>
+            </tr>
+    </thead>
+    <tbody>
+    <%products.forEach(product=>{%>
+       <tr>
+            <td><%= product.id %></td>
+            <td><%= product.title %></td>
+            <td><%= product.category %></td>
+            <td>
+                <% if (product.available === false) { %>
+                    -
+                <% } else { %>
+                    <%= product.original_price %>
+                <% } %>
+            </td>
+           
+            <td>
+                <% if (product.available === false) { %>
+                    -
+                <% } else { %>
+                    <%= product.discounted_price %>
+                <% } %>
+            </td>
+            <td>
+                <% if (product.available === false) { %>
+                    Product out of stock
+                <% } else { %>
+                    Yes
+                <% } %>
+            </td>
+            <td><%= product.rating %></td>
+            <td>
+                <% if (product.available === false) { %>
+                    0
+                <% } else { %>
+                    <%= product.stock %>
+                <% } %>
+            </td>
+            <td><a href="/delete?id=<%= product.id %>" id="delete">Delete</a>|
+            <a href="/edit?id=<%= product.id %>" id="edit">Edit</a></td>
+        
+        </tr>
+    <% }) %>
+        </tbody>
+    </table>
+
+    <%- include('footer.ejs') %>
+</body>
+</html>
