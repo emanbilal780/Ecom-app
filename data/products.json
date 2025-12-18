@@ -117,7 +117,8 @@
     "discounted_price": 420,
     "available": true,
     "rating": 4.2,
-    "stock": 200
+    "stock": 200,
+    "image": "1766070462926_output.png"
   },
   {
     "id": 13,
@@ -147,7 +148,7 @@
     "discounted_price": 2999,
     "available": true,
     "rating": 4.5,
-    "stock": 28
+    "stock": 90
   },
   {
     "id": 16,
@@ -187,16 +188,7 @@
     "discounted_price": 3899,
     "available": true,
     "rating": 4.7,
-    "stock": 22
-  },
-  {
-    "id": 20,
-    "title": "External Hard Drive 1TB",
-    "category": "Electronics",
-    "original_price": 9500,
-    "discounted_price": 8499,
-    "available": true,
-    "rating": 4.8,
-    "stock": 14
+    "stock": 22,
+    "image": "1765132222491_output.png"
   }
 ]

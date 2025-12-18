@@ -42,12 +42,19 @@ app.get('/delete',(req,res)=>{
   const index= products.findIndex(p=>p.id===id)
 
   if(index!=-1){
-    const deleted= products.splice(index,1)
+    const deleted= products[index].image
+    const imagePath="public/uploads/"+ products[index].image
+    if(fs.existsSync(imagePath)){
+      fs.unlinkSync(imagePath)
+    }
+
+    products.splice(index,1)
     res.render("products-display",{
       products: products,
       message: `Product ${deleted[0].title} deleted `
     })
     saveData(products)
+
   }
   else{
     res.render("products-display",{
@@ -75,6 +82,18 @@ app.post('/products', (req, res)=>{
       message:"Product not Found"
     })
   }
+  let imageName = products[index].image;
+  if(req.files && req.files.image){
+    if(products[index].image){
+      const oldImage="public/uploads/"+ products[index].name
+      if(fs.existsSync(oldImage)){
+        fs.unlinkSync(oldImage)
+      }
+    }
+    imageName = Date.now() + "_" + req.files.image.name;
+    req.files.image.mv("public/uploads/"+ imageName);
+  }
+  
   products[index]=
   { 
     ...products[index],
@@ -84,7 +103,8 @@ app.post('/products', (req, res)=>{
     discounted_price: Number(req.body.discounted_price),
     available: req.body.available === "true",
     rating: Number(req.body.rating),
-    stock: Number(req.body.stock)
+    stock: Number(req.body.stock),
+    image: imageName
   }
   saveData(products)
   return res.render('products-display',{products, message: `Product ${index+1} updated Successfully`})
@@ -95,8 +115,8 @@ app.post('/add', (req, res)=>{
 
   let imageName = null
   if(req.files && req.files.image){
-      imageName=  Date.now() + "_" + req.body.title
-      req.files.image.mv('/uploads', imageName)
+      imageName= Date.now() + "_" + req.files.image.name
+      req.files.image.mv("public/uploads/"+ imageName)
   }
   const newProduct={
     id:newid,
@@ -113,4 +133,22 @@ app.post('/add', (req, res)=>{
   saveData(products)
   res.redirect('/products?message=Product added successfully!')
 //  res.render("products-display", {products, message:`Product added successfully!`})
+})
+
+app.post('/remove-image',(req,res)=>{
+  const id = Number(req.body.id)
+  const index= products.findIndex(p=>p.id===id)
+
+  if(index!=-1 && products[index].image){
+    const imagePath="public/uploads/"+products[index].image
+    if(fs.existsSync(imagePath)){
+      fs.unlinkSync(imagePath)
+    }
+    products[index].image=null
+    saveData(products)
+    res.json({success:true})
+  }
+  else{
+    res.json({success:false})
+  }
 })

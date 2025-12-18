@@ -4,21 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
     <%- include('header.ejs') %>
-    <form method="post" action="/products?id=<%=products.id%>">
-        <label>Title:<input type="text" name="title" value="<%= products.title %>" ></label>
-        <label>Category:<input type="text" name="category" value="<%= products.category %>" ></label>
-        <label>Original Price:<input type="number" name="original_price" value="<%= products.original_price %>" ></label>
+    <form method="post" action="/products?id=<%=products.id%>" enctype="multipart/form-data">
+        <label>Title:<input type="text" name="title" value="<%= products.title %>" required ></label>
+        <label>Category:<input type="text" name="category" value="<%= products.category %>" required></label>
+        <label>Original Price:<input type="number" name="original_price" value="<%= products.original_price %>" required></label>
         <label>Discounted Price:<input type="number" name="discounted_price" value="<%= products.discounted_price %>" ></label>
-        <label>Available:<input type="text" name="available" value="<%= products.available %>" ></label>
-        <label>Rating:<input type="text" name="rating" value="<%= products.rating %>" ></label>
-        <label>Stock:<input type="number" name="stock" value="<%= products.stock %>" ></label>
+        <label>Available:<input type="text" name="available" value="<%= products.available %>" required></label>
+        <label>Rating:<input type="text" name="rating" value="<%= products.rating %>" required ></label>
+        <label>Stock:<input type="number" name="stock" value="<%= products.stock %>" required></label>
+        <div id="imageDiv">
+        <% if (products.image) { %>
+        <label>Image: <img src="/uploads/<%= products.image %>" id="image" width="150"></label>
+        <a href="#" id="rImage" data-id="<%= products.id %>">Remove Image</a>
+        <p id="image_msg"></p>
+        <% }else { %>
+        <label>Add Image: <input type="file" name="image" required></label>
+        <% }%>
+        </div>
         <button type="submit" >Update Record </button>
     </form>
+    <script>
+        $("#rImage").on('click', function(e){
+            e.preventDefault();
+            $.ajax({
+                url:'/remove-image',
+                method:'POST',
+                data:{id: $(this).data("id")},
+                success: function (res){
+                    if(res.success){
+                        const container=$("#imageDiv")
+                        $("#image").remove()
+                        $("#rImage").remove()
+                        $("#image_msg").text("Picture Removed Successfully!")
+                        container.append('<label>Add Image: <input type="file" name="image" id="newImageInput"></label>')
+                    }
+                },
+                error: function(){
+                    $("#image_msg").text("Picture Not Found!")
+                }
+            })
+        })
+        
+    </script>
 </body>
 </html>
 <%- include('footer.ejs') %>

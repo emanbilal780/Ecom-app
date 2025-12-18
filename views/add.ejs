@@ -9,14 +9,15 @@
 </head>
 <body>
     <%- include('header.ejs') %>
-    <form method="post" action="/add">
-        <label>Title:<input type="text" name="title" ></label>
-        <label>Category:<input type="text" name="category"></label>
-        <label>Original Price:<input type="number" name="original_price" ></label>
+    <form method="post" action="/add" enctype="multipart/form-data">
+        <label>Title:<input type="text" name="title" required></label>
+        <label>Category:<input type="text" name="category" required></label>
+        <label>Original Price:<input type="number" name="original_price" required></label>
         <label>Discounted Price:<input type="number" name="discounted_price" ></label>
-        <label>Available:<input type="text" name="available"></label>
-        <label>Rating:<input type="text" name="rating" ></label>
-        <label>Stock:<input type="number" name="stock"></label>
+        <label>Available:<input type="text" name="available" required></label>
+        <label>Rating:<input type="text" name="rating"  required></label>
+        <label>Stock:<input type="number" name="stock" required></label>
+        <label>Add Image: <input type="file" id="image" name="image" required></label>
         <button type="submit" >Add new Record </button>
     </form>
 </body>
