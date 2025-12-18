@@ -1,0 +1,14 @@
+<%- include("header.ejs") %>
+
+ <form method="post" action="/login" enctype="multipart/form-data">
+     <div>
+        <% if(msg!=null){ %>
+         <p><%=msg%></p>
+         <%}%>
+    </div> 
+        <label>Email:<input type="text" name="email" required></label>
+        <label>Password:<input type="password" name="password" required></label>
+        <button type="submit" >Login</button>
+    </form>
+
+<%- include("footer.ejs") %>

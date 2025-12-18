@@ -7,7 +7,8 @@
     "discounted_price": 1999,
     "available": true,
     "rating": 4.5,
-    "stock": 34
+    "stock": 34,
+    "image": "1766074616729_usb.jpg"
   },
   {
     "id": 2,
@@ -131,16 +132,6 @@
     "stock": 60
   },
   {
-    "id": 14,
-    "title": "Fitness Dumbbells 5kg Pair",
-    "category": "Sports",
-    "original_price": 5000,
-    "discounted_price": 4299,
-    "available": true,
-    "rating": 4.4,
-    "stock": 15
-  },
-  {
     "id": 15,
     "title": "Yoga Mat Non-Slip",
     "category": "Sports",
@@ -177,8 +168,9 @@
     "original_price": 1500,
     "discounted_price": 1200,
     "available": true,
-    "rating": 4.1,
-    "stock": 75
+    "rating": 4.8,
+    "stock": 75,
+    "image": "1766074719675_usb.jpg"
   },
   {
     "id": 19,
@@ -189,6 +181,6 @@
     "available": true,
     "rating": 4.7,
     "stock": 22,
-    "image": "1765132222491_output.png"
+    "image": null
   }
 ]

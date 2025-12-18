@@ -13,7 +13,7 @@ body {
 
 h1 {
     text-align: center;
-    color: #2c3e50;
+    color: #764ba2;
     margin: 30px 0;
     font-size: 2.5em;
 }
@@ -100,12 +100,26 @@ tbody tr:has(td:nth-child(6):contains('Product out of stock')) {
         font-size: 2em;
     }
 }
+
+.header-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
 .header-container{
     display: flex;
     justify-content: center;
-}
-.logo{
     align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo{
+    margin-right: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 form label {
     font-weight: bold;
