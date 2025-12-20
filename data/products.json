@@ -1,16 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "Wireless Mouse",
-    "category": "Electronics",
-    "original_price": 2500,
-    "discounted_price": 1999,
-    "available": true,
-    "rating": 4.5,
-    "stock": 34,
-    "image": "1766074616729_usb.jpg"
-  },
-  {
     "id": 2,
     "title": "Gaming Keyboard RGB",
     "category": "Electronics",
@@ -129,7 +118,8 @@
     "discounted_price": 1699,
     "available": true,
     "rating": 4.6,
-    "stock": 60
+    "stock": 60,
+    "image": "1766170045406_usb.jpg"
   },
   {
     "id": 15,
@@ -170,17 +160,28 @@
     "available": true,
     "rating": 4.8,
     "stock": 75,
-    "image": "1766074719675_usb.jpg"
+    "image": "1766213117154_chatgpt html only.png"
   },
   {
     "id": 19,
-    "title": "Laptop Backpack",
-    "category": "Accessories",
-    "original_price": 4500,
-    "discounted_price": 3899,
+    "title": "Umberrella",
+    "category": "Miscellineous",
+    "original_price": 800,
+    "discounted_price": 780,
     "available": true,
-    "rating": 4.7,
-    "stock": 22,
-    "image": null
+    "rating": 4.8,
+    "stock": 80,
+    "image": "1766214174158_output.png"
+  },
+  {
+    "id": 21,
+    "title": "Fan Cover",
+    "category": "Home",
+    "original_price": 100,
+    "discounted_price": 90,
+    "available": false,
+    "rating": 4.4,
+    "stock": 90,
+    "image": "1766218205554_usb.jpg"
   }
 ]

@@ -1,15 +1,59 @@
-    <%- include('header.ejs') %>
-    <form method="post" action="/add" enctype="multipart/form-data">
-        <label>Title:<input type="text" name="title" required></label>
-        <label>Category:<input type="text" name="category" required></label>
-        <label>Original Price:<input type="number" name="original_price" required></label>
-        <label>Discounted Price:<input type="number" name="discounted_price" ></label>
-        <label>Available:<input type="text" name="available" required></label>
-        <label>Rating:<input type="text" name="rating"  required></label>
-        <label>Stock:<input type="number" name="stock" required></label>
-        <label>Add Image: <input type="file" id="image" name="image" required></label>
-        <button type="submit" >Add new Record </button>
-    </form>
-</body>
-</html>
+<%- include('header.ejs') %>
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header custom-gradient text-white py-3">
+                <h4 class="mb-0 fw-bold">Add New Product</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" action="/add" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold small">Product Title</label>
+                            <input type="text" name="title" class="form-control border-2" placeholder="e.g. Wireless Mouse" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Category</label>
+                            <input type="text" name="category" class="form-control border-2" placeholder="Electronics" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Stock Quantity</label>
+                            <input type="number" name="stock" class="form-control border-2" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Original Price ($)</label>
+                            <input type="number" name="original_price" class="form-control border-2" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Discounted Price ($)</label>
+                            <input type="number" name="discounted_price" class="form-control border-2">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Rating (0-5)</label>
+                            <input type="text" name="rating" class="form-control border-2" placeholder="4.5" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Availability</label>
+                            <select name="available" class="form-select border-2">
+                                <option value="true">In Stock</option>
+                                <option value="false">Out of Stock</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label fw-bold small text-primary">Product Image</label>
+                            <input type="file" id="image" name="image" class="form-control border-2" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-custom btn-lg shadow-sm">Save Product</button>
+                        <a href="/products" class="btn btn-link text-muted text-decoration-none">Cancel and Go Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <%- include('footer.ejs') %>

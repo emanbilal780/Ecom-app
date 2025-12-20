@@ -1,14 +1,28 @@
-<%- include("header.ejs") %>
-
- <form method="post" action="/login" enctype="multipart/form-data">
-     <div>
-        <% if(msg!=null){ %>
-         <p><%=msg%></p>
-         <%}%>
-    </div> 
-        <label>Email:<input type="text" name="email" required></label>
-        <label>Password:<input type="password" name="password" required></label>
-        <button type="submit" >Login</button>
-    </form>
-
-<%- include("footer.ejs") %>
+<%- include('header.ejs') %>
+<div class="row justify-content-center py-5">
+    <div class="col-md-5 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <h3 class="text-center fw-bold mb-4" style="color: #764ba2;">Welcome Back</h3>
+                <% if(locals.msg) { %>
+                    <div class="alert alert-danger py-2 small"><%= msg %></div>
+                <% } %>
+                <form method="post" action="/login">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email Address</label>
+                        <input type="email" name="email" class="form-control form-control-lg border-2" placeholder="email@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control form-control-lg border-2" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom btn-lg w-100 shadow-sm">Sign In</button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="small text-muted mb-0">Don't have an account? <a href="/signup" class="text-decoration-none fw-bold" style="color: #764ba2;">Register Now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('footer.ejs') %>

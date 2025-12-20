@@ -10,5 +10,11 @@
     "name": "Armeen",
     "email": "e@g.com",
     "password": "1234"
+  },
+  {
+    "id": 3,
+    "name": "Eman",
+    "email": "ki@gmail.com",
+    "password": "1234"
   }
 ]

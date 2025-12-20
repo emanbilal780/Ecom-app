@@ -1,0 +1,16 @@
+{
+  "ignore": [
+    "data/*.json",
+    "public/uploads/*",
+    "sessions/*",
+    "*.log"
+  ],
+  "watch": [
+    "server.js",
+    "views/**/*.ejs",
+    "public/**/*.css",
+    "public/**/*.js"
+  ],
+  "ext": "js,ejs,css",
+  "delay": 500
+}

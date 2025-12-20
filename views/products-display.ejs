@@ -1,68 +1,97 @@
+<%- include('header.ejs') %>
 
-    <%- include('header.ejs') %>
-    <% if (typeof message !== "undefined" && message) { %>
-        <script>
-            alert("<%=message%>");
-        </script>
-    <% } %> 
-    <br><br>
-    <h3  id="add"><a href="/add">Add new Product</a></h3>
-    <table>
-        <thead>
-            <tr>
-                <td>ID</td>
-                <td>Title</td>
-                <td>Category</td>
-                <td>Original_price</td>
-                <td>Discounted_price</td>
-                <td>Available</td>
-                <td>Rating</td>
-                <td>Stock </td>
-                <td>Action </td>
-            </tr>
-    </thead>
-    <tbody>
-    <%products.forEach(product=>{%>
-       <tr>
-            <td><%= product.id %></td>
-            <td><%= product.title %></td>
-            <td><%= product.category %></td>
-            <td>
-                <% if (product.available === false) { %>
-                    -
-                <% } else { %>
-                    <%= product.original_price %>
-                <% } %>
-            </td>
-           
-            <td>
-                <% if (product.available === false) { %>
-                    -
-                <% } else { %>
-                    <%= product.discounted_price %>
-                <% } %>
-            </td>
-            <td>
-                <% if (product.available === false) { %>
-                    Product out of stock
-                <% } else { %>
-                    Yes
-                <% } %>
-            </td>
-            <td><%= product.rating %></td>
-            <td>
-                <% if (product.available === false) { %>
-                    0
-                <% } else { %>
-                    <%= product.stock %>
-                <% } %>
-            </td>
-            <td><a href="/delete?id=<%= product.id %>" id="delete">Delete</a>|
-            <a href="/edit?id=<%= product.id %>" id="edit">Edit</a></td>
-        
-        </tr>
-    <% }) %>
-        </tbody>
-    </table>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color: #764ba2;" class="fw-bold">Inventory Dashboard</h2>
+    <% if (locals.user) { %>
+        <a href="/add" class="btn btn-primary-custom shadow-sm">+ Add New Product</a>
+    <% } %>
+</div>
 
-    <%- include('footer.ejs') %>
+<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-custom-header">
+                <tr>
+                    <th class="ps-3">ID</th>
+                    <th>Product Details</th>
+                    <th>Category</th>
+                    <th>Original Price</th>
+                    <th>Discounted Price</th>
+                    <th>Stock Status</th>
+                    <th>Rating</th>
+                    <% if (locals.user) { %> <th class="text-center">Actions</th> <% } %>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(product => { %>
+                <tr id="row-<%= product.id %>">
+                    <td class="ps-3 text-muted"><%= product.id %></td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <% if(product.image) { %>
+                                <img src="/uploads/<%= product.image %>" class="rounded border me-3" width="45" height="45" style="object-fit: cover;">
+                            <% } %>
+                            <span class="fw-semibold text-dark"><%= product.title %></span>
+                        </div>
+                    </td>
+                    <td><span class="badge rounded-pill bg-light text-dark border"><%= product.category %></span></td>
+                    <td class="fw-bold text-dark">Rs. <%= product.original_price %></td>
+                    <td class="fw-bold text-dark">Rs. <%= product.discounted_price%></td>
+                    <td>
+                        <% if (product.stock > 0) { %>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle"><%= product.stock %> Available</span>
+                        <% } else { %>
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Out of Stock</span>
+                        <% } %>
+                    </td>
+                    <td><span class="text-warning">★</span> <%= product.rating %></td>
+                    <% if (locals.user) { %>
+                    <td class="text-center">
+                        <div class="btn-group shadow-sm">
+                            <a href="/edit?id=<%= product.id %>" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <button class="btn btn-sm btn-outline-danger delete-btn" data-id="<%= product.id %>">Delete</button>
+                        </div>
+                    </td>
+                    <% } %>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+ <script>
+        $(document).ready(function(){
+
+        $(".delete-btn").on("click", function(e){
+            e.preventDefault()
+            const productId=$(this).data("id")
+            const row=$(`#row-${productId}`)
+
+            $.ajax({
+            url: `/delete/${productId}`,
+            method: "DELETE",
+            success: function(res) {
+                if (res.success) {
+                    row.fadeOut(400, function() {
+                        $(this).remove();
+                    });
+                } else {
+                    alert(res.message || "Delete failed");
+                    if(res.message && res.message.includes("login")) {
+                        window.location.href = "/login?msg=Session expired. Please login again.";
+                    }
+                }
+            },
+            error: function(xhr) {
+                if(xhr.status === 401) {
+                    alert("Session expired. Please login again.");
+                    window.location.href = "/login?msg=Session expired. Please login again.";
+                } else {
+                    alert("Error: Delete operation failed.");
+                }
+            }
+        })
+                })
+        })
+    </script>
+<%- include('footer.ejs') %>
