@@ -35,8 +35,8 @@
                         </div>
                     </td>
                     <td><span class="badge rounded-pill bg-light text-dark border"><%= product.category %></span></td>
-                    <td class="fw-bold text-dark">Rs. <%= product.original_price %></td>
-                    <td class="fw-bold text-dark">Rs. <%= product.discounted_price%></td>
+                    <td class="fw-bold text-dark">$ <%= product.original_price %></td>
+                    <td class="fw-bold text-dark">$ <%= product.discounted_price%></td>
                     <td>
                         <% if (product.stock > 0) { %>
                             <span class="badge bg-success-subtle text-success border border-success-subtle"><%= product.stock %> Available</span>
